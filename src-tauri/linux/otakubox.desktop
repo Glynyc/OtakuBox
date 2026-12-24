@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=OtakuBox
+GenericName=DLsite library
+{{#if comment}}
+Comment={{comment}}
+{{/if}}
+Exec={{exec}}
+Icon={{icon}}
+Terminal=false
+Categories={{categories}}
+Keywords=DLsite;doujin;library;ASMR;manga;
+StartupNotify=true
+StartupWMClass={{exec}}

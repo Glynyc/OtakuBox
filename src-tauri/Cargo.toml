@@ -1,0 +1,67 @@
+[package]
+name = "otakubox"
+version = "0.1.0"
+description = "Library app for DLsite works"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/Glynyc/OtakuBox"
+edition = "2021"
+
+[lib]
+name = "otakubox_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "~2.7", features = [] }
+
+[dependencies]
+tauri = { version = "~2.12", features = ["protocol-asset"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.43", features = ["bundled"] }
+rusqlite_migration = "2.9.0"
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+tokio = { version = "1", features = ["sync", "time", "macros", "rt", "net"] }
+unicode-normalization = "0.1"
+libc = "0.2"
+uuid = { version = "1", features = ["v4"] }
+tauri-plugin-dialog = "2"
+# Which command opens a file or a link in the system's program for it (outside.rs).
+open = "5"
+# Two running copies would send DLsite two requests at once. Release builds only.
+tauri-plugin-single-instance = "2"
+gstreamer = "0.21"
+encoding_rs = "0.8.44"
+lofty = "0.26.0"
+# The reader: pages in ZIP/CBZ files (deflate only, no passwords), page sizes and thumbnails.
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs", "deflate64"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp"] }
+mpris-server = { version = "0.10", default-features = false, features = ["tokio"] }
+# The DLsite session cookies live only in the system keyring (Secret Service / KWallet), through
+# libdbus: no second zbus. Never in SQLite, files or logs.
+keyring = { version = "3.6", features = ["sync-secret-service", "crypto-rust"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+tempfile = "3.27.0"
+flate2 = "1"
+
+# Thumbnails and ZIP pages would be many times slower in `tauri dev` without this.
+[profile.dev.package.image]
+opt-level = 3
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+[profile.dev.package.zune-core]
+opt-level = 3
+[profile.dev.package.png]
+opt-level = 3
+[profile.dev.package.fdeflate]
+opt-level = 3
+[profile.dev.package.image-webp]
+opt-level = 3
+[profile.dev.package.zip]
+opt-level = 3
+[profile.dev.package.flate2]
+opt-level = 3
+[profile.dev.package.zlib-rs]
+opt-level = 3

@@ -1,0 +1,18 @@
+node_modules/
+dist/
+target/
+src-tauri/target/
+dev-data/
+.npm-cache/
+.cargo-home/
+.claude/settings.local.json
+
+# AppImage builds in the Ubuntu 22.04 container (scripts/appimage.mjs)
+.container/
+src-tauri/target-appimage/
+
+# What a release offers (scripts/sources.mjs), and the public export with its private lists
+.release/
+.public-staging/
+.private-patterns
+.public-allowlist
